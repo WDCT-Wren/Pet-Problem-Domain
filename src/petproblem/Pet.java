@@ -45,6 +45,10 @@ public class Pet {
     public void play() {
         hungerLevel += 10;
         healthLevel -= 5;
+
+        if (healthLevel <= 0) {
+            healthLevel = 0;
+        }
     }
 
     public void getSick() {
@@ -62,11 +66,18 @@ public class Pet {
         healthLevel += 25;
         hungerLevel -= 10;
 
+        //Prevents hunger from going negative and exceeding 100.
+        if (hungerLevel <= 0) {
+            hungerLevel = 0;
+        } else if (hungerLevel >= 100) {
+            hungerLevel = 100;
+        }
+
         if (healthLevel >= 100) {
             veterinarian.stressLevel -= 10;
             healthLevel = 100; //Prevents the pet's health levels from passing 100 (The maximum)
         } else if (healthLevel <= 0) {
-            healthLevel = 0; //bro died
+            healthLevel = 0;
         }
         treatmentCount++;
     }
